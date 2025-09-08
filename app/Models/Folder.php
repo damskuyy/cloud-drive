@@ -13,6 +13,7 @@ class Folder extends Model
         'user_id',
         'parent_id',
         'name',
+        'is_starred',
     ];
 
     // Relasi: Folder dimiliki oleh 1 user

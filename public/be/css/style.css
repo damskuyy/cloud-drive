@@ -15042,6 +15042,7 @@ table.dataTable thead .sorting {
 /* Dropdown Toggle icon mini-burger */
 .icon-burger-mini {
   font-size: 1.5rem;
+  pointer-events: auto;
 }
 .icon-burger-mini:after {
   display: none;
@@ -17553,3 +17554,13 @@ html[dir=rtl] .sidebar li > a .caret:before {
   z-index: 100 !important;
 } */
 
+/* Tambahkan di style.css atau di dalam <style> di blade */
+.modal-fullscreen {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    margin: 0;
+}
+.modal-content {
+    border-radius: 0;
+}

@@ -1,6 +1,6 @@
 @extends('be.master')
 @section('content')
-    <div class="container-fluid">
+<div class="container-fluid">
     <div class="card card-default">
         <div class="card-header">
             <h2>Daftar User</h2>
@@ -62,12 +62,12 @@
     function hapus(event, el){
         event.preventDefault()
         swal({
-            title: "Are you sure?",
-            text: "Your will delete this package permanently!",
+            title: "Yakin Ingin Menghapus?",
+            text: "User akun ini akan dihapus secara permanen!",
             type: "warning",
             showCancelButton: true,
             confirmButtonClass: "btn-danger",
-            confirmButtonText: "Yes, delete it!",
+            confirmButtonText: "Ya, hapus!",
             closeOnConfirm: false
             },
             function(){

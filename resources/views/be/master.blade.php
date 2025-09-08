@@ -347,6 +347,7 @@
                 <div class="content">
                     <!-- Table Product -->
                     @yield('content')
+                    @yield('scripts')
                 </div>
             </div>
 
@@ -368,12 +369,13 @@
     </div>
 
 
-    <script src="{{ asset('be/plugins/jquery/jquery.min.js') }}"></script>
-    <script src="{{ asset('be/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     <script src="{{ asset('be/plugins/simplebar/simplebar.min.js') }}"></script>
     <script src="https://unpkg.com/hotkeys-js/dist/hotkeys.min.js"></script>
     <script src="{{ asset('be/plugins/apexcharts/apexcharts.js') }}"></script>
-    <script src="{{ asset('be/plugins/DataTables/DataTables-1.10.18/js/jquery.dataTables.min.js') }}"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
     <script src="{{ asset('be/plugins/jvectormap/jquery-jvectormap-2.0.3.min.js') }}"></script>
     <script src="{{ asset('be/plugins/jvectormap/jquery-jvectormap-world-mill.js') }}"></script>
     <script src="{{ asset('be/plugins/jvectormap/jquery-jvectormap-us-aea.js') }}"></script>

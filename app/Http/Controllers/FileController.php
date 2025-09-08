@@ -22,20 +22,22 @@ class FileController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'file' => 'required|file',
+            'file' => 'required',
+            'file.*' => 'file'
         ]);
 
-        $uploaded = $request->file('file');
-        $path = $uploaded->store('uploads', 'public');
+        foreach ($request->file('file') as $uploaded) {
+            $path = $uploaded->store('uploads', 'public');
 
-        File::create([
-            'user_id' => auth()->id(),
-            'original_name' => $uploaded->getClientOriginalName(),
-            'stored_name' => basename($path),
-            'mime_type' => $uploaded->getMimeType(),
-            'size' => $uploaded->getSize(),
-            'path' => $path,
-        ]);
+            File::create([
+                'user_id' => auth()->id(),
+                'original_name' => $uploaded->getClientOriginalName(),
+                'stored_name' => basename($path),
+                'mime_type' => $uploaded->getMimeType(),
+                'size' => $uploaded->getSize(),
+                'path' => $path,
+            ]);
+        }
 
         return redirect()->route('file.index')->with('pesan', 'File berhasil diupload!');
     }
@@ -71,5 +73,12 @@ class FileController extends Controller
             abort(404, 'File tidak ditemukan di storage!');
         }
         return Storage::disk('public')->download($file->path, $file->original_name);
+    }
+
+    public function toggleStar(File $file)
+    {
+        $file->is_starred = !$file->is_starred;
+        $file->save();
+        return response()->json(['success' => true, 'is_starred' => $file->is_starred]);
     }
 }

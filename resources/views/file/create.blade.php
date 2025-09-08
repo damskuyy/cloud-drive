@@ -1,6 +1,6 @@
 @extends('be.master')
 @section('content')
-    <div class="row">
+<div class="row">
     <div class="col-12">
         <div class="card card-default">
             <div class="card-header">
@@ -11,8 +11,8 @@
                     @csrf
                     <div class="mb-3">
                         <label for="file" class="form-label">Pilih File</label>
-                        <input type="file" name="file" id="file" class="form-control" required>
-                        @error('file')
+                        <input type="file" name="file[]" id="file" class="form-control" required multiple>
+                        @error('file.*')
                             <div class="text-danger">{{ $message }}</div>
                         @enderror
                     </div>

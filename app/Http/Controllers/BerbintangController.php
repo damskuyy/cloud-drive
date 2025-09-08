@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\File;
+use App\Models\Folder;
 
 class BerbintangController extends Controller
 {
@@ -11,10 +13,9 @@ class BerbintangController extends Controller
      */
     public function index()
     {
-        return view('berbintang.index', [
-            'title' => 'Berbintang',
-            'menu' => 'Berbintang',
-        ]);
+        $files = File::where('user_id', auth()->id())->where('is_starred', true)->get();
+        $folders = Folder::where('user_id', auth()->id())->where('is_starred', true)->get();
+        return view('berbintang.index', compact('files', 'folders'));
     }
 
     /**
