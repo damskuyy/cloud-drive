@@ -1,4 +1,3 @@
-{{-- resources/views/folder/index.blade.php --}}
 @extends('be.master')
 @section('content')
 <div class="row">
@@ -35,7 +34,11 @@
                                     <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuLink{{ $folder->id }}">
                                         <a class="dropdown-item" href="{{ route('folder.download', $folder) }}">Download</a>
                                         <a class="dropdown-item" href="{{ route('folder.edit', $folder) }}">Ganti Nama</a>
-                                        <a class="dropdown-item" href="#" onclick="hapus(event, '{{ route('folder.destroy', $folder) }}')">Hapus</a>
+                                        <form action="{{ route('folder.destroy', $folder) }}" method="POST" class="form-hapus" style="display:inline;">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="button" class="dropdown-item btn-hapus">Hapus</button>
+                                        </form>
                                         <a class="dropdown-item" href="#" onclick="toggleStar({{ $folder->id }}, this)">
                                                 {{ $folder->is_starred ? 'Hapus Bintang' : 'Bintangi' }}
                                             </a>
@@ -73,6 +76,26 @@
 
     $(document).ready(function() {
         $('.table-product').DataTable();
+
+        $('.btn-hapus').on('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var form = $(this).closest('form');
+            swal({
+                title: "Yakin ingin menghapus?",
+                text: "folder ini akan dihapus secara permanen!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                confirmButtonText: "Ya, hapus!",
+                cancelButtonText: "Cancel",
+                closeOnConfirm: false
+            }, function(isConfirm) {
+                if (isConfirm) {
+                    form.submit();
+                }
+            });
+        });
     });
 
     const body = document.getElementById('body')

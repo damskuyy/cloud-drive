@@ -30,7 +30,7 @@
                 <i class="mdi mdi-file text-secondary"></i>
                 </div>
                 <div class="text-left">
-                <span class="h2 d-block text-white">0</span>
+                <span class="h2 d-block text-white">{{ $fileCount }}</span>
                 <p class="text-white">File</p>
                 </div>
             </div>
@@ -45,7 +45,7 @@
                 <i class="mdi mdi-folder text-success"></i>
                 </div>
                 <div class="text-left">
-                <span class="h2 d-block text-white">0</span>
+                <span class="h2 d-block text-white">{{ $folderCount }}</span>
                 <p class="text-white">Folder</p>
                 </div>
             </div>
@@ -60,7 +60,7 @@
                 <i class="mdi mdi-star text-primary"></i>
                 </div>
                 <div class="text-left">
-                <span class="h2 d-block text-white">0</span>
+                <span class="h2 d-block text-white">{{ $starCount }}</span>
                 <p class="text-white">Berbintang</p>
                 </div>
             </div>
@@ -75,7 +75,7 @@
                 <i class="mdi mdi-account-group text-info"></i>
                 </div>
                 <div class="text-left">
-                <span class="h2 d-block text-white">0</span>
+                <span class="h2 d-block text-white">{{ $userCount }}</span>
                 <p class="text-white">Users</p>
                 </div>
             </div>

@@ -36,6 +36,7 @@
     <link href="{{ asset('be/images/logo-bazma-kotak.png') }}" rel="shortcut icon" />
 
     <!-- Sweet Alert -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://lipis.github.io/bootstrap-sweetalert/dist/sweetalert.js"></script>
     <link rel="stylesheet" href="https://lipis.github.io/bootstrap-sweetalert/dist/sweetalert.css">
 
@@ -370,7 +371,7 @@
 
 
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     <script src="{{ asset('be/plugins/simplebar/simplebar.min.js') }}"></script>
     <script src="https://unpkg.com/hotkeys-js/dist/hotkeys.min.js"></script>

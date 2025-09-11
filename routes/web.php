@@ -24,14 +24,20 @@ Route::middleware(['auth'])->group(function () {
     Route::patch('/file/{file}/star', [FileController::class, 'toggleStar'])->name('file.star');
 
     // Route custom harus di atas resource!
+    Route::get('/folder/create', [App\Http\Controllers\FolderController::class, 'create'])->name('folder.create');
+    Route::post('/folder', [App\Http\Controllers\FolderController::class, 'store'])->name('folder.store');
     Route::get('/folder/upload', [FolderController::class, 'upload'])->name('folder.upload');
     Route::post('/folder/upload', [FolderController::class, 'uploadStore'])->name('folder.upload.store');
-    Route::get('folder/{folder}/download', [FolderController::class, 'download'])->name('folder.download');
-    Route::patch('folder/{folder}/star', [FolderController::class, 'star'])->name('folder.star');
-    Route::get('folder/{folder}', [FolderController::class, 'show'])->name('folder.show');
+    Route::get('/folder/{folder}/download', [FolderController::class, 'download'])->name('folder.download');
+    Route::patch('/folder/{folder}/star', [FolderController::class, 'star'])->name('folder.star');
+    Route::get('/folder/{folder}', [FolderController::class, 'show'])->name('folder.show');
 
     // Baru resource di bawah
     Route::resource('/folder', App\Http\Controllers\FolderController::class);
+    // Route::get('/folder/create', [FolderController::class, 'create'])->name('folder.create');
+    // Route::post('folder', [FolderController::class, 'store'])->name('folder.store');
+    Route::get('/file/create', [FileController::class, 'create'])->name('file.create');
+    Route::post('/file', [FileController::class, 'store'])->name('file.store');
 });
 
 

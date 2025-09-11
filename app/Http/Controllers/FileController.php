@@ -10,7 +10,19 @@ class FileController extends Controller
 {
     public function index()
     {
-        $files = File::where('user_id', auth()->id())->get();
+        // Hanya tampilkan file yang TIDAK punya folder (folder_id null)
+        $files = File::where('user_id', auth()->id())
+            ->whereNull('folder_id')
+            ->get();
+        return view('file.index', compact('files'));
+    }
+
+    // Tambahkan method untuk file di dalam folder (opsional, jika ingin tampilkan file dalam folder di halaman khusus)
+    public function indexInFolder($folder_id)
+    {
+        $files = File::where('user_id', auth()->id())
+            ->where('folder_id', $folder_id)
+            ->get();
         return view('file.index', compact('files'));
     }
 
@@ -23,23 +35,33 @@ class FileController extends Controller
     {
         $request->validate([
             'file' => 'required',
-            'file.*' => 'file'
+            'file.*' => 'file',
         ]);
 
-        foreach ($request->file('file') as $uploaded) {
-            $path = $uploaded->store('uploads', 'public');
+        // Cek apakah upload di dalam folder atau di index file
+        $folder_id = $request->folder_id ?? null;
+
+        foreach ($request->file('file') as $file) {
+            $path = $folder_id
+                ? $file->store('folders/' . $folder_id)
+                : $file->store('files');
 
             File::create([
+                'folder_id' => $folder_id,
                 'user_id' => auth()->id(),
-                'original_name' => $uploaded->getClientOriginalName(),
+                'original_name' => $file->getClientOriginalName(),
                 'stored_name' => basename($path),
-                'mime_type' => $uploaded->getMimeType(),
-                'size' => $uploaded->getSize(),
                 'path' => $path,
+                'size' => $file->getSize(),
+                'mime_type' => $file->getMimeType(),
             ]);
         }
 
-        return redirect()->route('file.index')->with('pesan', 'File berhasil diupload!');
+        // Redirect ke halaman yang sesuai
+        if ($folder_id) {
+            return redirect()->route('folder.show', $folder_id)->with('success', 'File berhasil diupload!');
+        }
+        return redirect()->route('file.index')->with('success', 'File berhasil diupload!');
     }
 
     public function edit(File $file)

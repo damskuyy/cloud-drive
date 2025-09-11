@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Folder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class FolderController extends Controller
 {
@@ -17,10 +18,11 @@ class FolderController extends Controller
         return view('folder.index', compact('folders'));
     }
 
-    public function create()
+    public function create(Request $request)
     {
-        $parents = Folder::where('user_id', auth()->id())->get();
-        return view('folder.create', compact('parents'));
+        // Ambil parent_id dari query string jika ada
+        $parent_id = $request->query('parent_id');
+        return view('folder.create', compact('parent_id'));
     }
 
     public function store(Request $request)
@@ -28,13 +30,15 @@ class FolderController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
         ]);
-
-        Folder::create([
+        $folder = Folder::create([
             'name' => $request->name,
             'user_id' => auth()->id(),
-            // tambahkan field lain jika ada
+            'parent_id' => $request->parent_id,
         ]);
-
+        // Redirect ke halaman show parent folder jika ada, jika tidak ke index
+        if ($request->parent_id) {
+            return redirect()->route('folder.show', $request->parent_id)->with('success', 'Folder berhasil dibuat!');
+        }
         return redirect()->route('folder.index')->with('success', 'Folder berhasil dibuat!');
     }
 
@@ -60,6 +64,9 @@ class FolderController extends Controller
     {
         // Hapus semua file di folder
         foreach ($folder->files as $file) {
+            if ($file->path && Storage::exists($file->path)) {
+                Storage::delete($file->path);
+            }
             $file->delete();
         }
         // Hapus subfolder rekursif
@@ -68,7 +75,7 @@ class FolderController extends Controller
         }
         $folder->delete();
 
-        return redirect()->route('folder.index')->with('success', 'Folder dan isinya berhasil dihapus!');
+        return redirect()->route('folder.index')->with('success', 'Folder berhasil dihapus!');
     }
 
     public function show(Folder $folder)
@@ -121,34 +128,59 @@ class FolderController extends Controller
             'folders.*' => 'file',
         ]);
 
-        $createdFolders = [];
+        $parentId = $request->parent_id;
+        $folderCache = []; // Cache: full path => folder_id
 
         foreach ($request->file('folders') as $file) {
-            // Ambil path relatif (misal: NamaFolder/Aldi.png)
             $relativePath = $file->getClientOriginalName();
             $parts = explode('/', $relativePath);
 
-            // Jika ada subfolder, ambil folder paling atas
-            $folderName = count($parts) > 1 ? $parts[0] : 'TanpaNama';
+            $currentParentId = $parentId;
+            $folderId = $parentId;
+            $pathKey = $parentId ? $parentId : 'root';
 
-            // Cek/tambah folder utama
-            if (!isset($createdFolders[$folderName])) {
-                $folder = Folder::firstOrCreate([
-                    'name' => $folderName,
-                    'user_id' => auth()->id(),
-                    'parent_id' => null,
-                ]);
-                $createdFolders[$folderName] = $folder->id;
-            } else {
-                $folder = Folder::find($createdFolders[$folderName]);
+            // Buat struktur folder sesuai path relatif
+            if (count($parts) > 1) {
+                for ($i = 0; $i < count($parts) - 1; $i++) {
+                    $folderName = $parts[$i];
+                    $pathKey .= '/' . $folderName;
+
+                    if (isset($folderCache[$pathKey])) {
+                        $folderId = $folderCache[$pathKey];
+                    } else {
+                        $folder = \App\Models\Folder::firstOrCreate([
+                            'name' => $folderName,
+                            'user_id' => auth()->id(),
+                            'parent_id' => $currentParentId,
+                        ]);
+                        $folderId = $folder->id;
+                        $folderCache[$pathKey] = $folderId;
+                    }
+                    $currentParentId = $folderId;
+                }
             }
 
-            // Simpan file ke storage
-            $path = $file->store('folders/' . $folder->id);
+            // Jika file di root (tanpa folder), dan tidak ada parent, buat folder default "Unggahan Langsung"
+            if (!$folderId) {
+                if ($parentId) {
+                    $folderId = $parentId;
+                } else {
+                    if (!isset($folderCache['__root'])) {
+                        $folder = \App\Models\Folder::firstOrCreate([
+                            'name' => 'Unggahan Langsung',
+                            'user_id' => auth()->id(),
+                            'parent_id' => null,
+                        ]);
+                        $folderCache['__root'] = $folder->id;
+                    }
+                    $folderId = $folderCache['__root'];
+                }
+            }
 
-            // Simpan record file
+            $path = $file->store('folders/' . $folderId);
+
             \App\Models\File::create([
-                'folder_id' => $folder->id,
+                'folder_id' => $folderId,
                 'user_id' => auth()->id(),
                 'original_name' => end($parts),
                 'stored_name' => basename($path),
@@ -158,6 +190,10 @@ class FolderController extends Controller
             ]);
         }
 
+        // Redirect sesuai parent
+        if ($parentId) {
+            return redirect()->route('folder.show', $parentId)->with('success', 'Folder dan file berhasil diupload!');
+        }
         return redirect()->route('folder.index')->with('success', 'Folder dan file berhasil diupload!');
     }
 }

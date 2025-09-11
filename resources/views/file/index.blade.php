@@ -17,19 +17,6 @@
                                 <th>Aksi</th>
                             </tr>
                         </thead>
-                        @php
-                            function fileIcon($mime) {
-                                if(Str::startsWith($mime, 'image/')) return null;
-                                if(Str::startsWith($mime, 'video/')) return asset('be/images/icons/video.png');
-                                if(Str::contains($mime, 'word')) return asset('be/images/icons/word.png');
-                                if(Str::contains($mime, 'zip')) return asset('be/images/icons/zip.png');
-                                if(Str::contains($mime, 'pdf')) return asset('be/images/icons/pdf.png');
-                                if(Str::contains($mime, 'excel') || Str::contains($mime, 'spreadsheet')) return asset('be/images/icons/excel.png');
-                                if(Str::contains($mime, 'powerpoint')) return asset('be/images/icons/ppt.png');
-                                return asset('be/images/icons/file.png');
-                            }
-                        @endphp
-
                         <tbody>
                             @forelse($files as $file)
                             <tr>

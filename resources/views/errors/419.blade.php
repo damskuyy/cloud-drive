@@ -55,7 +55,7 @@
         </div>
         <h1 class="error-title">419</h1>
         <p class="pb-5 error-subtitle">Your Page is expired.</p>
-        <a href="/dashboard" class="btn btn-primary btn-pill">Back to Home</a>
+        <a href="{{ url()->previous() }}" class="btn btn-secondary">Kembali</a>
       </div>
     </div>
   </div>

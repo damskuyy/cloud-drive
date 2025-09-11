@@ -11,9 +11,13 @@ class DashboardController extends Controller
      */
     public function index()
     {
-        return view('dashboard.index', [
-            'title' => 'Dashboard'
-        ]);
+        // Hitung SEMUA file (baik di dalam folder maupun tidak)
+        $fileCount = \App\Models\File::count();
+        $folderCount = \App\Models\Folder::count();
+        $starCount = \App\Models\File::where('is_starred', 1)->count() + \App\Models\Folder::where('is_starred', 1)->count();
+        $userCount = \App\Models\User::count();
+
+        return view('dashboard.index', compact('fileCount', 'folderCount', 'starCount', 'userCount'));
     }
 
     /**

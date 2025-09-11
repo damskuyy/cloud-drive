@@ -55,7 +55,7 @@
         </div>
         <h1 class="error-title">404</h1>
         <p class="pb-5 error-subtitle">Looks like something went wrong.</p>
-        <a href="/dashboard" class="btn btn-primary btn-pill">Back to Home</a>
+        <a href="{{ url()->previous() }}" class="btn btn-secondary">Kembali</a>
       </div>
     </div>
   </div>

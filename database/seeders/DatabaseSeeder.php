@@ -15,16 +15,16 @@ class DatabaseSeeder extends Seeder
     {
         // Tambahkan beberapa pengguna dengan atribut role
         User::create([
-            'name' => 'Admin',
-            'email' => 'admin@gmail.com',
-            'password' => Hash::make('admin'),
-            'level' => 'admin',
-        ]);
-        User::create([
             'name' => 'Damar',
             'email' => 'damar@gmail.com',
             'password' => Hash::make('damar'),
             'level' => 'user',
+        ]);
+        User::create([
+            'name' => 'Admin',
+            'email' => 'admin@smktibazma.sch.id',
+            'password' => Hash::make('adminbazma1992'),
+            'level' => 'admin',
         ]);
     }
 }
